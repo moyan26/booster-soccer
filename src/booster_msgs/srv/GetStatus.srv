@@ -1,0 +1,5 @@
+# Get status of a robot
+uint8 robot_id
+---
+RobotState state
+bool online

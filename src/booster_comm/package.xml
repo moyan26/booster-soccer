@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>booster_comm</name>
+  <version>0.1.0</version>
+  <description>Team communication and coordination for Booster K1 multi-robot soccer</description>
+  <maintainer email="dev@booster.local">Booster K1 Developer</maintainer>
+  <license>MIT</license>
+
+  <depend>rclpy</depend>
+  <depend>std_msgs</depend>
+  <depend>booster_msgs</depend>
+
+  <exec_depend>python3-json5</exec_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

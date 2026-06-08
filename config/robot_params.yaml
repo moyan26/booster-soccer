@@ -1,0 +1,84 @@
+# -*- mode: yaml -*-
+# Booster K1 RoboCup Soccer - Main Configuration
+#
+# Adjust these parameters for your robot, field, and competition.
+
+# ── Robot Identity ──────────────────────────────────────────────
+robot:
+  id: 1
+  team_color: "blue"      # "blue" or "red"
+  team_number: 1
+
+# ── Strategy ────────────────────────────────────────────────────
+strategy:
+  default_role: "striker"   # striker, defender, goalkeeper, supporter
+  formation: "2-1"          # 2 forwards, 1 defender + GK (4 total)
+  aggressiveness: 0.7       # 0.0 = defensive, 1.0 = aggressive
+  tick_rate_hz: 30.0
+
+# ── Vision ──────────────────────────────────────────────────────
+vision:
+  # Ball detection
+  ball:
+    model_path: "ball_v8n.engine"    # YOLO-TensorRT model
+    confidence_threshold: 0.5
+    nms_threshold: 0.45
+    ball_class_id: 0
+    use_tensorrt: true
+    publish_debug: true
+    depth_enabled: true
+
+  # Field detection
+  field:
+    goal_model_path: "goal_v8n.engine"
+    use_ml_goal: true
+    publish_debug: true
+    field_green_lower: [40, 40, 40]
+    field_green_upper: [80, 255, 255]
+    white_threshold: 180
+    line_min_length: 50
+
+  # Robot detection
+  robot:
+    model_path: "robot_v8n.engine"
+    confidence_threshold: 0.5
+    use_tensorrt: true
+    publish_debug: true
+
+  # Fusion
+  fusion:
+    ball_history_size: 10
+    robot_history_size: 5
+    max_ball_age_sec: 2.0
+
+# ── Game Controller ─────────────────────────────────────────────
+game_controller:
+  use_multicast: true
+  gc_multicast_group: "224.0.0.1"
+  gc_port: 3838
+
+# ── Team Communication ──────────────────────────────────────────
+team_comm:
+  team_size: 4
+  heartbeat_interval_sec: 1.0
+  teammate_timeout_sec: 3.0
+
+# ── Field Dimensions (RoboCup KidSize) ──────────────────────────
+field:
+  length: 9.0         # meters (KidSize standard)
+  width: 6.0
+  goal_width: 2.6
+  goal_depth: 0.6
+  goal_height: 1.2
+  penalty_area_length: 1.0
+  penalty_area_width: 3.0
+  center_circle_radius: 1.5
+  line_width: 0.05
+
+# ── Motion (K1-specific) ────────────────────────────────────────
+motion:
+  max_walk_speed: 0.4       # m/s
+  max_turn_speed: 1.0       # rad/s
+  kick_power_default: 0.8   # 0.0 - 1.0
+  get_up_timeout: 5.0       # seconds
+  step_height: 0.02         # meters

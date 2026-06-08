@@ -1,0 +1,6 @@
+# Set robot role service
+uint8 robot_id
+uint8 role  # Use role constants from RobotState
+---
+bool success
+string message

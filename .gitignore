@@ -1,0 +1,40 @@
+# ROS2 / colcon
+build/
+install/
+log/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+*.egg
+
+# Virtual environment
+venv/
+.venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Model files (large)
+*.onnx
+*.engine
+*.trt
+*.pth
+
+# Logs
+*.log
+logs/
+
+# Config (sensitive)
+*.secret.yaml
+*.secret.yml
